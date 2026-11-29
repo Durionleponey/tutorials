@@ -29,6 +29,8 @@ class EstateProperty(models.Model):
 
     date_deadline = fields.Date("Date limite offre",compute='_compute_offer_deadline',inverse='_inverse_days')
 
+    property_type_id = fields.Many2one(related="property_id.type_id", store=True)
+
     @api.depends('validity')  # use tho instant refresh and refresh with store=True
     def _compute_offer_deadline(self):
         for offers in self:

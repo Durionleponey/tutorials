@@ -54,7 +54,7 @@ class EstateProperty(models.Model):
 
 
     bedrooms = fields.Integer('Number Of Bedrooms',default=2)
-    living_area = fields.Integer('Living Area   ')
+    living_area = fields.Integer('Living Area')
     facades =fields.Integer('Facade', default=2)
     garage = fields.Boolean('Garage', default=False)#why bool ?? number of garage ?
     garden =fields.Boolean('Garden')
