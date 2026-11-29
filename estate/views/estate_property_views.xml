@@ -151,8 +151,8 @@
                     <field name="postcode"/>
                     <field name="expected_price"/>
                     <field name="bedrooms"/>
-                    <field name="living_area"/>
                     <field name="facades"/>
+                    <field name="living_area" string="living area (egal or greater)" filter_domain="['|', ('living_area', '>', self), ('living_area', '=', self)]"/>
 
                 <filter string="1300?" name="postcode_filter" domain="[('postcode', '=', 1300)]"/><!-- filter -->
                 <filter string="Active" name="active_filter" domain="[('active', '=', True)]"/>
