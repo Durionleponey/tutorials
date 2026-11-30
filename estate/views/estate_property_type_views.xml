@@ -25,8 +25,6 @@
                 <field name="name" string="name"/>
                 <field name="offer_ids" string="offers"/>
                 <field name="offer_count"/>
-
-
             </list>
         </field>
     </record>
@@ -48,6 +46,14 @@
                 </header>
 
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                            <button name="" icon="fa-money">
+
+                                <field name="offer_count"/>
+
+
+                            </button>
+                        </div>
                     <group>
                         <h1>
                             <field name="name"/>
