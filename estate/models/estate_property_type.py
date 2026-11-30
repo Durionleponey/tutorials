@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo import fields, models
+from odoo import fields, models,api
 #ORM
 
 
@@ -16,6 +16,20 @@ class EstateProperty(models.Model):
     property_ids = fields.One2many('estate.property','type_id')
 
     sequence = fields.Integer('Sequence', default=1, help="Used to order stages. Lower is better.")
+
+    offer_ids = fields.One2many('estate.property.offers','property_type_id')
+    offer_count = fields.Integer("nbr of offers",compute="_number_of_offer")
+
+    @api.depends('offer_ids')
+    def _number_of_offer(self):
+
+        for type in self:
+            temp =0
+            for offer in type.offer_ids:
+                temp+=1
+
+            type.offer_count = temp
+
 
 
     #string is the first argument, it will show up in the ui, search...

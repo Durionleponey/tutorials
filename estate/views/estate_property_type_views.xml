@@ -23,6 +23,10 @@
                 <field name="sequence" widget="handle"/>
                 <field name="id" string="identifiant"/>
                 <field name="name" string="name"/>
+                <field name="offer_ids" string="offers"/>
+                <field name="offer_count"/>
+
+
             </list>
         </field>
     </record>
