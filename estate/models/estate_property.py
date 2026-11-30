@@ -7,6 +7,8 @@ import random
 #ORM
 
 
+
+
 class EstateProperty(models.Model):
     _name = "estate.property"
     _description = "Table with the property house"
@@ -22,6 +24,12 @@ class EstateProperty(models.Model):
         'CHECK(selling_price >= 0)',
         'A property selling_price must be strictly positive',
     )
+
+    @api.ondelete(at_uninstall=False)#ne fait pas le check quand on supprime le module
+    def _delete_checker(self):#candida to deletation
+        for record in self:
+            if record.state == "new" or record.state == 'cancelled':
+                raise UserError("cannot be deleted because is new or cancelled")
 
 
     #string is the first argument, it will show up in the ui, search...
@@ -45,8 +53,6 @@ class EstateProperty(models.Model):
     @api.constrains('selling_price')
     def _check_estate_selling_price(self):
         for record in self:
-
-
             if record.selling_price == 0:
                 break
             if float_compare((record.expected_price * 0.8),record.selling_price,2) > 0:

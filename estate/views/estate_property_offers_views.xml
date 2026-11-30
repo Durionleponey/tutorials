@@ -21,7 +21,9 @@
         <field name="name">estate.property.offers.views.list</field>
         <field name="model">estate.property.offers</field>
         <field name="arch" type="xml">
-            <list string="Tags">
+            <list decoration-success="status=='accepted'" decoration-danger="status=='refused'">
+
+
                             <field name="name"/>
                             <field name="partner_id"/>
                             <field name="create_date"/>
@@ -30,8 +32,8 @@
                             <field name="property_type_id"/>
                             <button name="action_confirm_offer" string="Confirm" type="object" invisible="status in ('refused', 'accepted')" icon="fa-check"/>
                             <button name="action_refuse_offer" string="Refuse" type="object" invisible="status in ('refused', 'accepted')" icon="fa-times"/>
-
             </list>
+
         </field>
     </record>
 
