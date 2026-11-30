@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import fields, models, api
+from odoo.exceptions import UserError
 #ORM
 
 
@@ -30,6 +31,18 @@ class EstateProperty(models.Model):
     date_deadline = fields.Date("Date limite offre",compute='_compute_offer_deadline',inverse='_inverse_days')
 
     property_type_id = fields.Many2one(related="property_id.type_id", store=True)
+
+    @api.model
+    def create(self, vals_list):#vals_list c'est les champs de l'offre qui va être crée
+        offer = super().create(vals_list)
+
+
+        offer.property_id.state = "offer Received"
+
+        if offer.property_id.max_offer > offer.name:
+            raise UserError("🥸🥸🥸🥸 this offer is lower than other offers")
+
+        return offer
 
     @api.depends('validity')  # use tho instant refresh and refresh with store=True
     def _compute_offer_deadline(self):

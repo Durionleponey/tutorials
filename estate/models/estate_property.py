@@ -32,6 +32,7 @@ class EstateProperty(models.Model):
                 raise UserError("cannot be deleted because is new or cancelled")
 
 
+
     #string is the first argument, it will show up in the ui, search...
     name = fields.Char(string='Name', required=True, translate=True,default="New House")# translate different for eatch language eng/fr/nl...
 
