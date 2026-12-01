@@ -1,0 +1,16 @@
+<odoo>
+    <record id="inherited_model_view_form_res_user" model="ir.ui.view">
+        <field name="name">inherited.model.view.form.res.user</field>
+        <field name="model">res.users</field><!-- id model enfant    -->
+        <field name="inherit_id" ref="base.view_users_form"/><!-- id de la vue parent    -->
+        <field name="arch" type="xml">
+
+            <xpath expr="//page[@name='page_security']" position="after"><!-- // is anywere in the view  exemple after <page name="page_security" warning we cannot use string= becausee of the translation-->
+                <page string="Property">
+                    <field name="property_ids"/><!-- champs children model  -->
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+
