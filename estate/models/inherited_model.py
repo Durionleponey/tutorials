@@ -3,7 +3,8 @@ from odoo import fields, models
 class InheritedModel(models.Model):
     _inherit = "res.users"
 
-    property_ids = fields.One2many("estate.property","saleperson_id")
+    property_ids = fields.One2many("estate.property","saleperson_id",
+                                   domain=[('state', 'not in' ,('cancelled','sold','offer Accepted'))])
 
 #class AccountMoveLine(models.Model):
 #    _inherit = 'account.move.line'
