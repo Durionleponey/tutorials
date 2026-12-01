@@ -7,3 +7,4 @@
 #from . import estate_property_tags
 #from . import estate_property_offers
 #from . import inherited_model
+from . import extend_estate_property
