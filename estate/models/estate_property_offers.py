@@ -37,7 +37,7 @@ class EstateProperty(models.Model):
         offers = super().create(vals_list)
 
         for offer in offers:
-            if offer.name <= offer.property_id.max_offer:
+            if offer.name < offer.property_id.max_offer:
                 raise UserError("offer must be better than the max previous offer")
             offer.property_id.state = "offer Received"
 
