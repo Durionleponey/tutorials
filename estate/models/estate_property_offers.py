@@ -34,15 +34,14 @@ class EstateProperty(models.Model):
 
     @api.model
     def create(self, vals_list):#vals_list c'est les champs de l'offre qui va être crée
-        offer = super().create(vals_list)
+        offers = super().create(vals_list)
 
+        for offer in offers:
+            if offer.name <= offer.property_id.max_offer:
+                raise UserError("offer must be better than the max previous offer")
+            offer.property_id.state = "offer Received"
 
-        offer.property_id.state = "offer Received"
-
-        if offer.property_id.max_offer > offer.name:
-            raise UserError("🥸🥸🥸🥸 this offer is lower than other offers")
-
-        return offer
+        return offers
 
     @api.depends('validity')  # use tho instant refresh and refresh with store=True
     def _compute_offer_deadline(self):
