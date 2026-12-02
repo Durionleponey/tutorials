@@ -27,7 +27,7 @@
         <field name="model">estate.property</field>
 
         <field name="arch" type="xml">
-            <kanban>
+            <kanban records_draggable="false">
                 <field name="state"/>
                         <templates string="Real Estate">
                             <t t-name="card">
